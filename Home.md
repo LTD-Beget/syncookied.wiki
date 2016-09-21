@@ -18,3 +18,4 @@ On protected server:
    * net.ipv4.tcp_window_scaling = 1
    * net.ipv4.tcp_syncookies = 2
 * make sure `syncookied server` is running and accessible from firewall machine (for example: `echo YO | nc -u 192.168.20.253 1488` should report the contents of /proc/tcp_secrets file)
+* make sure you're not using any NAT rules in iptables for protected IPs
