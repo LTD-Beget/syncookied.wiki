@@ -12,6 +12,11 @@ On protected server:
     
     >\# lsmod|grep tcpse                                                                                                
     > tcpsecrets             16384  0 
+* make sure `dmesg` does *NOT* contain any of these messages:
+
+    >tcp_secrets: can't find cookie_v4_check function!
+
+    >tcp_secrets: can't find syncookie secret! 
     
 * in `sysctl`:
    * net.ipv4.tcp_timestamps = 1
