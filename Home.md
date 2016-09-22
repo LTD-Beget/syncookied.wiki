@@ -3,6 +3,17 @@ Welcome to the syncookied wiki!
 
 # Frequently asked questions
 
+### Syncookied fails to compile. What to do?
+
+If you're seeing something like this:
+
+    error: #[feature] may not be used on the stable release channel 
+
+it means you're using stable rust compiler. Currently ***nightly*** branch is required.
+Use the command below to install it:
+
+    curl -sSf https://static.rust-lang.org/rustup.sh | sh -s -- --channel=nightly
+
 ### I get TCP resets! What to do?
 
 Here's a checklist for you:
@@ -22,5 +33,8 @@ On protected server:
    * net.ipv4.tcp_timestamps = 1
    * net.ipv4.tcp_window_scaling = 1
    * net.ipv4.tcp_syncookies = 2
-* make sure `syncookied server` is running and accessible from firewall machine (for example: `echo YO | nc -u 192.168.20.253 1488` should report the contents of /proc/tcp_secrets file)
+* make sure `syncookied server` is running 
 * make sure you're not using any NAT rules in iptables for protected IPs
+
+On firewall:
+* make sure `syncookied server` is accessible, for example: `echo YO | nc -u 1.2.3.4 1488` should report the contents of /proc/tcp_secrets file)
