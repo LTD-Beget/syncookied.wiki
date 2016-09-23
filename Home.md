@@ -38,3 +38,7 @@ On protected server:
 
 On firewall:
 * make sure `syncookied server` is accessible, for example: `echo YO | nc -u 1.2.3.4 1488` should report the contents of /proc/tcp_secrets file)
+
+### I'm getting `Invalid instruction`
+
+Your CPU doesn't support `AVX` instruction set. Use `cargo build --features=sse3 --no-default-features --release` to build with SSE3.
