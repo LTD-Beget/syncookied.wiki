@@ -34,7 +34,7 @@ On protected server:
    * net.ipv4.tcp_window_scaling = 1
    * net.ipv4.tcp_syncookies = 2
 * make sure `syncookied server` is running 
-* make sure you're not using any NAT rules in iptables for protected IPs
+* make sure you're not using any NAT or forward (packet modifying) rules in iptables for protected IPs
 
 On firewall:
 * make sure `syncookied server` is accessible, for example: `echo YO | nc -u 1.2.3.4 1488` should report the contents of /proc/tcp_secrets file)
